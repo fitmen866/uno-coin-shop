@@ -1,0 +1,4 @@
+const name="uno-shop-30f916af4cf4",files=["./","./index.html","./pig.webp","./icon.png","./icon-512.png","./manifest.webmanifest","./assets/dist-DMnOR9dm.js","./assets/esm-BLtF2PpS.js","./assets/esm-CEKsm82z.js","./assets/index-CHPdveAQ.js","./assets/index-IkhGa2HU.css","./assets/web-0NdSQhwh.js","./assets/web-n7Vv-wUZ.js"]
+self.addEventListener('install',e=>{e.waitUntil(caches.open(name).then(c=>c.addAll(files)))})
+self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(k=>k.startsWith('uno-shop-')&&k!==name).map(k=>caches.delete(k)))))})
+self.addEventListener('fetch',e=>{if(e.request.method!=='GET'||new URL(e.request.url).origin!==location.origin||!files.some(f=>new URL(f,self.registration.scope).href===e.request.url))return;e.respondWith(caches.open(name).then(async c=>(await c.match(e.request))||fetch(e.request)))})
